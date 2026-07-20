@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { CATEGORIES, TAG_VOCAB } from '@/lib/types';
+import AgentBariActivity from './AgentBariActivity';
 import ImageStudio from './ImageStudio';
 
 type ProductFields = {
@@ -152,14 +153,23 @@ export default function ProductWorkspace({
     <div className="space-y-8">
       {sourceInfo && (
         <div className="bg-blue-50 border border-blue-200 rounded p-3 text-sm">
-          Source: <strong>{sourceInfo.source ?? 'manual'}</strong>
+          Bari sourced this from <strong>{sourceInfo.source ?? 'manual entry'}</strong>
           {sourceInfo.confidence && <> · confidence: <strong>{sourceInfo.confidence}</strong></>}
         </div>
       )}
 
+      <AgentBariActivity
+        source={sourceInfo?.source ?? dataSource ?? 'manual'}
+        confidence={sourceInfo?.confidence ?? null}
+        sourceUrls={sourceInfo?.source_urls ?? []}
+        hasListing={!!listing}
+        keyTagsCount={product.key_tags.length}
+        bulletCount={listing?.bullet_points?.length ?? 0}
+      />
+
       {/* ---- PRODUCT DETAILS ---- */}
       <section>
-        <h2 className="text-lg font-semibold mb-4">Product Details</h2>
+        <h2 className="text-lg font-semibold mb-4">Product Findings</h2>
         <div className="grid grid-cols-2 gap-4">
           <L label="UPC *"><input className="inp" value={product.upc}
             onChange={e => setP('upc', e.target.value)} /></L>
@@ -199,25 +209,25 @@ export default function ProductWorkspace({
       {/* ---- LISTING CONTENT ---- */}
       <section className="border-t pt-8">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold">Listing Content</h2>
+          <h2 className="text-lg font-semibold">Listing Draft</h2>
           {listing && (
             <button onClick={regenerateListing} disabled={regenerating}
               className="text-sm text-blue-600 hover:underline disabled:opacity-50">
-              {regenerating ? 'Regenerating…' : '↻ Regenerate listing'}
+              {regenerating ? 'Redrafting…' : '↻ Ask Bari to redraft'}
             </button>
           )}
         </div>
 
         {productDirty && listing && (
           <div className="bg-yellow-50 border border-yellow-200 text-yellow-800 px-3 py-2 rounded text-sm mb-4">
-            Product details changed — listing may be out of date. Click “↻ Regenerate listing” to refresh.
+            You changed the findings — the draft may need a refresh. Ask Bari to redraft when ready.
           </div>
         )}
 
         {!listing && (
           <button onClick={regenerateListing} disabled={regenerating}
             className="bg-blue-600 text-white px-5 py-2 rounded disabled:opacity-50">
-            {regenerating ? 'Generating…' : 'Generate Listing Content'}
+            {regenerating ? 'Drafting…' : 'Ask Bari to draft the listing'}
           </button>
         )}
 
@@ -289,7 +299,7 @@ export default function ProductWorkspace({
       <div className="border-t pt-6">
         <button onClick={handleSaveEverything} disabled={saving}
           className="bg-green-600 text-white px-6 py-3 rounded disabled:opacity-50 font-medium">
-          {saving ? 'Saving…' : 'Save Everything'}
+          {saving ? 'Saving…' : 'Approve & Save'}
         </button>
       </div>
     </div>

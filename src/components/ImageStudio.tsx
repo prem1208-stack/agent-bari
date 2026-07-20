@@ -155,7 +155,7 @@ export default function ImageStudio({ productId, publicImageUrl, onNeedSave, pro
 
   return (
     <section className="border-t pt-8">
-      <h2 className="text-lg font-semibold mb-4">Product Images</h2>
+      <h2 className="text-lg font-semibold mb-4">Product Imagery</h2>
 
       {/* Base image selection */}
       <div className="mb-6">
@@ -250,7 +250,7 @@ export default function ImageStudio({ productId, publicImageUrl, onNeedSave, pro
                     finally { setNutLoading(false); }
                   }}
                   className="bg-blue-600 text-white px-4 py-2 rounded text-sm disabled:opacity-50 disabled:cursor-not-allowed">
-                  {nutLoading ? 'Checking Open Food Facts…' : 'Find nutrition'}
+                  {nutLoading ? 'Bari is checking Open Food Facts…' : 'Look up nutrition'}
                 </button>
               </span>
 
@@ -274,9 +274,9 @@ export default function ImageStudio({ productId, publicImageUrl, onNeedSave, pro
             {nutPreview && (
               <div className="border-2 border-blue-300 rounded p-4 bg-blue-50/40">
                 <div className="text-sm font-medium mb-2">
-                  Found via {nutPreview.origin === 'off_photo'
+                  Bari pulled this from {nutPreview.origin === 'off_photo'
                     ? 'Open Food Facts (real photo)'
-                    : 'Open Food Facts (data rendered to label)'} — verify before attaching:
+                    : 'Open Food Facts (data rendered to label)'}. Verify before attaching:
                 </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -317,7 +317,7 @@ export default function ImageStudio({ productId, publicImageUrl, onNeedSave, pro
                       } catch (e: any) { setError(e.message); }
                     }}
                     className="bg-green-600 text-white px-4 py-2 rounded text-sm">
-                    Confirm &amp; attach
+                    Approve &amp; attach
                   </button>
                   <button onClick={() => setNutPreview(null)}
                     className="px-4 py-2 border rounded text-sm">
@@ -338,7 +338,7 @@ export default function ImageStudio({ productId, publicImageUrl, onNeedSave, pro
             />
             <button onClick={handleGenerate} disabled={generating}
               className="mt-2 bg-blue-600 text-white px-5 py-2 rounded disabled:opacity-50">
-              {generating ? 'Generating (5-15s)…' : 'Generate image'}
+              {generating ? 'Shooting…' : 'Ask Bari to shoot'}
             </button>
             {images.length > 0 && (
               <span className="ml-3 text-xs text-gray-500">

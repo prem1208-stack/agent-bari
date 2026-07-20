@@ -9,11 +9,11 @@ type Stage = 'input' | 'name_prompt' | 'workspace';
 
 // Realistic-feeling progress text. Cycled while we wait for generate-all.
 const PROGRESS_STAGES = [
-  'Checking Open Food Facts…',
-  'Searching Gulf retailers…',
+  'Bari is checking Open Food Facts…',
+  'Searching Gulf retailers for extra info…',
   'Extracting product details…',
-  'Drafting listing content…',
-  'Almost done…',
+  'Drafting your listing…',
+  'Almost ready for your review…',
 ];
 
 // Sample UPCs that get good OFF hits — proves it works on first try.
@@ -96,7 +96,7 @@ export default function HomePage() {
   return (
     <div className="max-w-3xl mx-auto p-8">
       <div className="flex justify-between items-center mb-8">
-        <h1 className="text-2xl font-bold">Add Product</h1>
+        <h1 className="text-2xl font-bold">New SKU</h1>
         <Link href="/catalog" className="text-blue-600 hover:underline text-sm">
           View Catalog →
         </Link>
@@ -106,12 +106,21 @@ export default function HomePage() {
       {stage === 'input' && (
         <div className="space-y-6">
           <div>
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">
+                B
+              </div>
+              <div>
+                <div className="text-sm font-medium text-gray-900">Agent Bari</div>
+                <div className="text-xs text-gray-500">Your catalog agent</div>
+              </div>
+            </div>
             <h2 className="text-3xl font-semibold tracking-tight mb-2">
-              Turn any grocery item into a listing.
+              Agent Bari builds your catalog, one SKU at a time.
             </h2>
             <p className="text-gray-600">
-              Enter a barcode or product name. We'll pull the details, write the listing,
-              and help you generate images — all in one place.
+              Give Bari a barcode or product name. It researches the product,
+              drafts your listing, and helps you generate images — all for your review.
             </p>
           </div>
 
@@ -165,7 +174,7 @@ export default function HomePage() {
       {stage === 'name_prompt' && (
         <div className="space-y-4">
           <div className="bg-yellow-50 border border-yellow-200 px-3 py-2 rounded text-sm">
-            UPC <strong>{upc}</strong> not found. Enter the product name to continue.
+            Bari couldn't find UPC <strong>{upc}</strong>. Share the product name and it'll search the web.
           </div>
           <input className="inp" value={name} onChange={e => setName(e.target.value)} autoFocus
             onKeyDown={e => e.key === 'Enter' && name.trim().length >= 3 &&
@@ -232,7 +241,7 @@ function SkeletonWorkspace({ progressText }: { progressText: string }) {
       </div>
 
       <section>
-        <h2 className="text-lg font-semibold mb-4">Product Details</h2>
+        <h2 className="text-lg font-semibold mb-4">Product Findings</h2>
         <div className="grid grid-cols-2 gap-4">
           <SkelField label="UPC" />
           <SkelField label="Pack Size" />
@@ -253,7 +262,7 @@ function SkeletonWorkspace({ progressText }: { progressText: string }) {
       </section>
 
       <section className="border-t pt-8">
-        <h2 className="text-lg font-semibold mb-4">Listing Content</h2>
+        <h2 className="text-lg font-semibold mb-4">Listing Draft</h2>
         <SkelField label="Title" full />
         <div className="mt-4">
           <div className="text-sm font-medium mb-2">Bullet Points</div>

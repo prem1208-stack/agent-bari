@@ -27,9 +27,9 @@ export default function CatalogPage() {
   return (
     <div className="max-w-4xl mx-auto p-8">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Catalog ({products.length})</h1>
+        <h1 className="text-2xl font-bold">Your Catalog ({products.length})</h1>
         <Link href="/" className="bg-blue-600 text-white px-4 py-2 rounded text-sm">
-          + Add Product
+          + New SKU
         </Link>
       </div>
 
@@ -37,7 +37,7 @@ export default function CatalogPage() {
 
       {!loading && products.length === 0 && (
         <div className="text-center py-12 text-gray-500">
-          No products yet. <Link href="/" className="text-blue-600 hover:underline">Add your first product</Link>.
+          No SKUs yet. <Link href="/" className="text-blue-600 hover:underline">Send Bari its first product</Link>.
         </div>
       )}
 
